@@ -1,0 +1,140 @@
+:root {
+  --video-width-desktop: 400px;
+  --video-height-desktop: 225px;
+  --video-width-mobile: 300px;
+  --video-height-mobile: 169px;
+
+  --video-position-right: 32px;
+  --video-position-bottom: 32px;
+
+  --video-border-radius: 8px;
+
+  --video-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+
+  --close-btn-size: 32px;
+  --close-btn-bg: rgba(0, 0, 0, 0.7);
+  --close-btn-hover-bg: rgba(0, 0, 0, 0.9);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu,
+    Cantarell, sans-serif;
+  line-height: 1.6;
+  color: #333;
+}
+
+.content {
+  padding: 40px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.content h1 {
+  margin-bottom: 20px;
+  font-size: 2.5rem;
+}
+
+.content p {
+  font-size: 1.1rem;
+  color: #666;
+}
+
+.vimeo-video-container {
+  position: fixed;
+  bottom: var(--video-position-bottom);
+  right: var(--video-position-right);
+  z-index: 9999;
+  width: var(--video-width-desktop);
+  height: var(--video-height-desktop);
+  border-radius: var(--video-border-radius);
+  overflow: hidden;
+  box-shadow: var(--video-shadow);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(20px);
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease,
+    transform 0.3s ease;
+}
+
+.vimeo-video-container.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.vimeo-video-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #000;
+}
+
+.vimeo-player {
+  width: 100%;
+  height: 100%;
+}
+
+.vimeo-player iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: var(--close-btn-size);
+  height: var(--close-btn-size);
+  background: var(--close-btn-bg);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.close-btn:hover {
+  background: var(--close-btn-hover-bg);
+  transform: scale(1.1);
+}
+
+.close-btn:active {
+  transform: scale(0.95);
+}
+
+.close-icon {
+  width: 20px;
+  height: 20px;
+  stroke: #fff;
+  stroke-width: 2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 768px) {
+  .vimeo-video-container {
+    width: var(--video-width-mobile);
+    height: var(--video-height-mobile);
+  }
+
+  .content h1 {
+    font-size: 2rem;
+  }
+}
