@@ -203,9 +203,10 @@
     if (!container) return;
 
     container.classList.remove("active");
+    container.style.display = "none";
 
     if (player) {
-      player.pause().catch(() => {});
+      player.unload().catch(() => {});
     }
 
     if (config.closePermanently) {
